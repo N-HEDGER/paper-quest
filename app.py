@@ -978,7 +978,7 @@ def _render_complete(week):
             st.session_state.sa_revealed = set()
             st.session_state.sa_self_marks = {}
             if _sheets_available():
-                _save_progress()
+                _save_user_progress(st.session_state.username)
             st.rerun()
 
 
