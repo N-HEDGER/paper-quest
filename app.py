@@ -968,6 +968,19 @@ def _render_complete(week):
         unsafe_allow_html=True,
     )
 
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        if st.button("Redo this week 🔄", type="secondary", use_container_width=True):
+            wn = week["week_number"]
+            st.session_state.stage = 0
+            st.session_state[f"week_{wn}_stage"] = 0
+            st.session_state.mcq_answers = {}
+            st.session_state.sa_revealed = set()
+            st.session_state.sa_self_marks = {}
+            if _sheets_available():
+                _save_progress()
+            st.rerun()
+
 
 # ---------------------------------------------------------------------------
 # Main
